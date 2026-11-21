@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="A private, local-first astronomical prompt engineering laboratory for capturing, curating, and executing prompts." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>Naveen’s Prompt Library</title>
+  </head>
+  <body>
+    <!-- Immersive Cinematic Nebula Environment -->
+    <div id="ambient" class="ambient-nebula" aria-hidden="true">
+      <div class="nebula-layer nebula-primary"></div>
+      <div class="nebula-dust-veil"></div>
+      <div class="nebula-stardust-canvas"></div>
+      <div class="hud-grid-overlay"></div>
+    </div>
+
+    <div id="app" class="app-frame">
+      <header class="mobile-bar">
+        <button class="icon-button menu-trigger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">
+          <span class="menu-glyph" aria-hidden="true"></span>
+        </button>
+        <a class="wordmark" href="#all" aria-label="Naveen’s Prompt Library, all prompts">
+          <span class="brand-mark hud-aperture" aria-hidden="true"></span>
+          <span>Naveen’s <b>Prompt Library</b></span>
+        </a>
+        <button class="button button-primary mobile-add" data-action="new-prompt" type="button">New Prompt</button>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar hud-panel" id="sidebar" aria-label="Library navigation">
+          <div class="sidebar-header">
+            <h1 class="sidebar-brand-title">
+              <span class="brand-text-prompt">Prompt</span> <span class="brand-text-library">Library</span>
+            </h1>
+            <div class="sidebar-header-divider" aria-hidden="true"></div>
+          </div>
+
+          <div class="sidebar-section-header">
+            <span class="sidebar-section-title">LIBRARY</span>
+            <div class="sidebar-section-line" aria-hidden="true"></div>
+          </div>
+          <nav class="primary-nav" aria-label="Prompt views">
+            <button class="nav-item is-active" data-view="all" type="button">
+              <span class="nav-symbol nav-grid" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </span>
+              <span class="nav-label">All Prompts</span>
+              <span class="nav-badge" id="nav-badge-all">0</span>
+              <span class="nav-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>
+              </span>
+            </button>
+            <button class="nav-item" data-view="important" type="button">
+              <span class="nav-symbol nav-star" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+              </span>
+              <span class="nav-label">Important</span>
+              <span class="nav-badge" id="nav-badge-important">0</span>
+              <span class="nav-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>
+              </span>
+            </button>
+          </nav>
+
+          <div class="sidebar-section-header category-section-header">
+            <span class="sidebar-section-title">CATEGORIES</span>
+            <div class="sidebar-section-line" aria-hidden="true"></div>
+            <button class="section-add-button" data-action="new-category" type="button" aria-label="Create category" title="Create category">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </button>
+          </div>
+          <nav class="category-nav" aria-label="Your categories" id="category-nav"></nav>
+
+          <div class="sidebar-bottom">
+            <button class="nav-item management-link" data-view="categories" type="button">
+              <span class="nav-symbol nav-stack-layers" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+                  <path d="m2 17 10 5 10-5"/>
+                  <path d="m2 12 10 5 10-5"/>
+                </svg>
+              </span>
+              <span class="nav-label">Category Management</span>
+              <span class="nav-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>
+              </span>
+            </button>
+
+            <button class="nav-item settings-link" data-view="settings" type="button">
+              <span class="nav-symbol nav-settings" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                </svg>
+              </span>
+              <span class="nav-label">Settings</span>
+              <span class="nav-arrow" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg>
+              </span>
+            </button>
+          </div>
+        </aside>
+
+        <main class="main-sheet hud-stage" id="main-sheet">
+          <header class="topbar hud-topbar dashboard-topbar">
+            <!-- Row 1: Header title and Star counter -->
+            <div class="topbar-header-row">
+              <div class="header-branding">
+                <h1 class="header-title" id="page-heading">A Repository for Your Prompts</h1>
+              </div>
+              <div class="header-star-counter" id="header-star-counter" role="status" aria-label="Prompt total counter">
+                <svg class="star-counter-svg" viewBox="0 0 92 84" aria-hidden="true" focusable="false">
+                  <path class="star-shape-bg" d="M 43.35 11.24 Q 46.00 7.00 48.65 11.24 L 54.58 20.73 Q 57.76 25.82 63.58 27.27 L 74.44 29.98 Q 79.29 31.18 76.07 35.01 L 68.88 43.58 Q 65.02 48.18 65.44 54.17 L 66.22 65.33 Q 66.57 70.32 61.94 68.44 L 51.56 64.25 Q 46.00 62.00 40.44 64.25 L 30.06 68.44 Q 25.43 70.32 25.78 65.33 L 26.56 54.17 Q 26.98 48.18 23.12 43.58 L 15.93 35.01 Q 12.71 31.18 17.56 29.98 L 28.42 27.27 Q 34.24 25.82 37.42 20.73 Z" />
+                  <path class="star-shape-border" d="M 43.35 11.24 Q 46.00 7.00 48.65 11.24 L 54.58 20.73 Q 57.76 25.82 63.58 27.27 L 74.44 29.98 Q 79.29 31.18 76.07 35.01 L 68.88 43.58 Q 65.02 48.18 65.44 54.17 L 66.22 65.33 Q 66.57 70.32 61.94 68.44 L 51.56 64.25 Q 46.00 62.00 40.44 64.25 L 30.06 68.44 Q 25.43 70.32 25.78 65.33 L 26.56 54.17 Q 26.98 48.18 23.12 43.58 L 15.93 35.01 Q 12.71 31.18 17.56 29.98 L 28.42 27.27 Q 34.24 25.82 37.42 20.73 Z" />
+                </svg>
+                <div class="star-counter-content">
+                  <span class="star-counter-number" id="star-counter-val">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 2: Aligned horizontal toolbar -->
+            <div class="topbar-toolbar-row">
+              <label class="search-box" id="search-wrap">
+                <span class="search-icon" aria-hidden="true">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+                </span>
+                <span class="sr-only">Search prompts</span>
+                <input id="search-input" type="search" placeholder="Search prompts..." autocomplete="off" />
+                <button class="clear-search" id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+              </label>
+
+              <!-- Combined Filter dropdown menu -->
+              <div class="filter-dropdown-wrap" id="filter-dropdown-wrap">
+                <button class="toolbar-icon-btn filter-btn" id="filter-btn" type="button" aria-label="Filter prompts by important or category" aria-haspopup="true" aria-expanded="false" title="Filter prompts">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="21" x2="4" y2="14"/>
+                    <line x1="4" y1="10" x2="4" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12" y2="3"/>
+                    <line x1="20" y1="21" x2="20" y2="16"/>
+                    <line x1="20" y1="12" x2="20" y2="3"/>
+                    <line x1="1" y1="14" x2="7" y2="14"/>
+                    <line x1="9" y1="8" x2="15" y2="8"/>
+                    <line x1="17" y1="16" x2="23" y2="16"/>
+                  </svg>
+                </button>
+                <div class="filter-menu" id="filter-menu" role="menu" aria-label="Filter options" hidden>
+                  <div class="filter-menu-section-title">Show Prompts</div>
+                  <button class="filter-menu-item is-selected" role="menuitemradio" aria-checked="true" data-filter="all" type="button">
+                    <span class="menu-check" aria-hidden="true">✓</span>
+                    <span>All Prompts</span>
+                  </button>
+                  <button class="filter-menu-item" role="menuitemradio" aria-checked="false" data-filter="important" type="button">
+                    <span class="menu-check" aria-hidden="true">✓</span>
+                    <span>Important Only</span>
+                  </button>
+                  <div class="filter-menu-divider" role="separator" aria-hidden="true"></div>
+                  <div class="filter-menu-section-title" id="filter-category-heading">Filter by Category</div>
+                  <div class="custom-select filter-category-select" id="filter-category-select" data-select="filter-category">
+                    <button type="button" class="custom-select-trigger" id="filter-category-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="filter-category-listbox" aria-labelledby="filter-category-heading filter-category-value">
+                      <span class="custom-select-value is-placeholder" id="filter-category-value" data-placeholder="Choose a category">Choose a category</span>
+                      <svg class="custom-select-chevron" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg>
+                    </button>
+                    <div class="custom-select-list" id="filter-category-listbox" role="listbox" aria-labelledby="filter-category-heading" hidden></div>
+                  </div>
+                </div>
+              </div>
+
+
+
+              <!-- Add Prompt button in burnt orange -->
+              <button class="button button-primary desktop-add toolbar-add-btn" data-action="new-prompt" type="button">
+                <span class="btn-icon" aria-hidden="true">+</span>
+                <span>Add Prompt</span>
+              </button>
+            </div>
+          </header>
+          <div id="view-root" class="view-root" tabindex="-1"></div>
+        </main>
+      </div>
+
+      <div id="sidebar-scrim" class="sidebar-scrim" hidden></div>
+      <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+
+    <dialog id="dialog" class="dialog hud-dialog" aria-labelledby="dialog-title">
+      <form method="dialog" class="dialog-form">
+        <div class="dialog-header">
+          <h2 id="dialog-title">Confirm</h2>
+        </div>
+        <div id="dialog-message" class="dialog-message"></div>
+        <div id="dialog-actions" class="dialog-actions"></div>
+      </form>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "skills": {
+    "find-skills": {
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "skillFolderHash": "d6cb30212b3b19f531378574784af1da09928b2e5078f299eaeaedd50191a4af",
+      "installedAt": "2026-10-25T17:23:10.755Z",
+      "updatedAt": "2026-10-25T17:23:10.755Z"
+    },
+    "shader-art-coding": {
+      "source": "gokayfem/shader-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/gokayfem/shader-skills.git",
+      "skillPath": "skills/shader-art-coding/SKILL.md",
+      "skillFolderHash": "e7a7de055598c914c3868249b339d6678695ee06",
+      "installedAt": "2026-10-29T15:37:09.598Z",
+      "updatedAt": "2026-10-29T15:39:08.535Z"
+    },
+    "threejs-web": {
+      "source": "cesartevisual/threejs-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/cesartevisual/threejs-skills.git",
+      "skillPath": "skills/threejs-web/SKILL.md",
+      "skillFolderHash": "1d5bf668f1895decc7e3b79dbf696917c8b2e788",
+      "installedAt": "2026-10-29T15:38:42.681Z",
+      "updatedAt": "2026-10-29T15:38:42.681Z"
+    }
+  },
+  "dismissed": {
+    "findSkillsPrompt": true
+  }
+}

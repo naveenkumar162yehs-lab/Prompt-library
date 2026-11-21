@@ -1,0 +1,7 @@
+node_modules/
+dist/
+artifacts/
+.taste-skill/
+.taste-skill.zip
+tests/
+*.log
