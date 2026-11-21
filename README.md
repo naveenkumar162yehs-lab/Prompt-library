@@ -1,4 +1,4 @@
-# Naveen’s Prompt Library
+# Prompt Library
 
 A local-first workspace for capturing, organizing, finding, and reusing exact prompt text.
 

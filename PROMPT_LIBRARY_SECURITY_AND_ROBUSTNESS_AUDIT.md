@@ -1,4 +1,4 @@
-# Naveen's Prompt Library Security and Robustness Audit
+# Prompt Library Security and Robustness Audit
 
 ## Executive summary
 
