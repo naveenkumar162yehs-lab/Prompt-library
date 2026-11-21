@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { initAtmosphere, setAtmosphereTheme, setAtmosphereScroll } from './scene.js';
-import { clearDraft, commitLibrary, deletePrompt as removePrompt, getDraft, getPreferences, readLibrary, removeCategory as deleteCategoryFromDb, saveCategory, saveDraft, savePreferences, savePrompt as persistPrompt, validateCurrentLibrary } from './storage.js';
+import { clearDraft, deletePrompt as removePrompt, getDraft, getPreferences, readLibrary, removeCategory as deleteCategoryFromDb, saveCategory, saveDraft, savePreferences, savePrompt as persistPrompt, validateCurrentLibrary } from './storage.js';
 import './style.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -1476,6 +1476,9 @@ window.addEventListener('popstate', (event) => {
 
 async function boot() {
   try { state.preferences = getPreferences(); } catch { state.preferences = {}; }
+  if (navigator.storage?.persist) {
+    try { await navigator.storage.persist(); } catch { /* Persistence is browser-controlled and optional. */ }
+  }
   setTheme(state.preferences.theme || 'dark', false);
   initAtmosphere();
   try {

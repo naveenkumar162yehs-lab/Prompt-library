@@ -19,7 +19,11 @@ function openDb() {
       if (!db.objectStoreNames.contains(PROMPTS)) db.createObjectStore(PROMPTS, { keyPath: 'id' });
       if (!db.objectStoreNames.contains(CATEGORIES)) db.createObjectStore(CATEGORIES, { keyPath: 'id' });
     };
-    request.onsuccess = () => resolve(request.result);
+    request.onsuccess = () => {
+      const db = request.result;
+      db.onversionchange = () => db.close();
+      resolve(db);
+    };
     request.onerror = () => reject(new StorageFault('The local library could not be opened. Writes are disabled so your data is not reset.', request.error));
     request.onblocked = () => reject(new StorageFault('The local library is busy in another tab. Close the other library tab and try again.'));
   });
@@ -28,9 +32,35 @@ function openDb() {
 function transactionDone(tx) {
   return new Promise((resolve, reject) => {
     tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(new StorageFault('The local save did not complete. Your draft is still available.', tx.error));
+    tx.onerror = () => reject(new StorageFault(storageErrorMessage('The local save did not complete. Your draft is still available.', tx.error), tx.error));
     tx.onabort = () => reject(new StorageFault('The local save was interrupted. Your draft is still available.', tx.error));
   });
+}
+
+function storageErrorMessage(fallback, error) {
+  if (error?.name === 'QuotaExceededError') return 'Browser storage is full. Free up space and try again. Your existing data was not changed.';
+  return fallback;
+}
+
+function requireText(value, field, maxLength) {
+  if (typeof value !== 'string' || !value.trim()) throw new StorageFault(`${field} is required.`);
+  if (value.length > maxLength) throw new StorageFault(`${field} is too long.`);
+}
+
+function validatePromptForWrite(prompt) {
+  requireText(prompt?.id, 'Prompt ID', 200);
+  requireText(prompt?.title, 'Prompt title', 200);
+  if (typeof prompt.content !== 'string') throw new StorageFault('Prompt content is invalid.');
+  if (prompt.content.length > 2_000_000) throw new StorageFault('Prompt content is too large.');
+  if (prompt.categoryId !== null && typeof prompt.categoryId !== 'string') throw new StorageFault('Prompt category is invalid.');
+  if (typeof prompt.important !== 'boolean' || !Number.isFinite(Date.parse(prompt.createdAt)) || !Number.isFinite(Date.parse(prompt.updatedAt))) throw new StorageFault('Prompt metadata is invalid.');
+}
+
+function validateCategoryForWrite(category) {
+  requireText(category?.id, 'Category ID', 200);
+  requireText(category?.name, 'Category name', 48);
+  if (category.parentId !== null && typeof category.parentId !== 'string') throw new StorageFault('Category parent is invalid.');
+  if (!Number.isInteger(category.colorIndex) || !Number.isFinite(Date.parse(category.createdAt))) throw new StorageFault('Category metadata is invalid.');
 }
 
 function requestValue(request) {
@@ -55,6 +85,7 @@ export async function readLibrary() {
 }
 
 export async function savePrompt(prompt) {
+  validatePromptForWrite(prompt);
   const db = await openDb();
   try {
     const tx = db.transaction(PROMPTS, 'readwrite');
@@ -77,6 +108,7 @@ export async function deletePrompt(id) {
 }
 
 export async function saveCategory(category) {
+  validateCategoryForWrite(category);
   const db = await openDb();
   try {
     const tx = db.transaction(CATEGORIES, 'readwrite');
